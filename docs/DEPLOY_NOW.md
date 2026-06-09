@@ -48,7 +48,7 @@ Expected URL: `https://mubarsad012.github.io/public-use-fetal-growth-benchmark/`
 4. Advanced settings: Python 3.11, requirements from `requirements.txt`
 5. Deploy
 
-Expected URL pattern: `https://public-use-fetal-growth-benchmark.streamlit.app/`
+Expected URL: `https://public-use-fetal-growth-benchmark-mchf4ynlunqxyguja4viy3.streamlit.app/`
 
 ## 6. Record deployment receipts
 

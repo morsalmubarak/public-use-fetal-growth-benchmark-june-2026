@@ -32,6 +32,8 @@ with st.sidebar:
     st.markdown("### Public audit surfaces")
     if links.get("github"):
         st.link_button("GitHub repository", links["github"], use_container_width=True)
+    if links.get("streamlit"):
+        st.link_button("Streamlit dashboard", links["streamlit"], use_container_width=True)
     if links.get("github_pages"):
         st.link_button("Static audit page", links["github_pages"], use_container_width=True)
     if links.get("manuscript_pdf"):
