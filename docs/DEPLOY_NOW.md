@@ -21,7 +21,7 @@ bash scripts/publish_to_github.sh
 ## 3. Push code
 
 ```bash
-git remote add origin https://github.com/mubarsad012/public-use-fetal-growth-benchmark.git
+git remote add origin https://github.com/morsalmubarak/public-use-fetal-growth-benchmark.git
 git push -u origin main
 ```
 
@@ -38,12 +38,12 @@ git push -u origin main
 1. Settings → Pages → Deploy from branch
 2. Branch: `main`, folder: `/docs`
 
-Expected URL: `https://mubarsad012.github.io/public-use-fetal-growth-benchmark/`
+Expected URL: `https://morsalmubarak.github.io/public-use-fetal-growth-benchmark/`
 
 ## 5. Deploy Streamlit Community Cloud
 
 1. Sign in at https://share.streamlit.io with GitHub
-2. **New app** → select `mubarsad012/public-use-fetal-growth-benchmark`
+2. **New app** → select `morsalmubarak/public-use-fetal-growth-benchmark`
 3. Branch: `main`, main file: `streamlit_app.py`
 4. Advanced settings: Python 3.11, requirements from `requirements.txt`
 5. Deploy

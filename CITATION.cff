@@ -14,8 +14,8 @@ identifiers:
 authors:
   - family-names: "Mubarak"
     given-names: "Morsal"
-repository-code: "https://github.com/mubarsad012/public-use-fetal-growth-benchmark"
-url: "https://github.com/mubarsad012/public-use-fetal-growth-benchmark"
+repository-code: "https://github.com/morsalmubarak/public-use-fetal-growth-benchmark"
+url: "https://github.com/morsalmubarak/public-use-fetal-growth-benchmark"
 preferred-citation:
   type: article
   title: "A Reproducible Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations and Infant/Fetal Mortality Risk"
