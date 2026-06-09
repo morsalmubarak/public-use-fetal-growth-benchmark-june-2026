@@ -41,6 +41,14 @@ def fmt3(value: float | str) -> str:
     return f"{float(value):.3f}"
 
 
+def fmt2(value: float | str) -> str:
+    return f"{float(value):.2f}"
+
+
+def fmt1(value: float | str) -> str:
+    return f"{float(value):.1f}"
+
+
 def fmt1_percent(numerator: float, denominator: float) -> str:
     return f"{100.0 * numerator / denominator:.1f}"
 
@@ -196,6 +204,114 @@ def verify_calibration_claims(errors: list[str], main_text: str) -> None:
         require_contains(errors, main_text, token, label)
 
 
+def verify_cause_specific_claims(errors: list[str], main_text: str) -> None:
+    path = ROOT / "app_data" / "cause_excess_decomposition.csv"
+    if not path.exists():
+        return
+    rows = read_csv(path)
+
+    def cell(endpoint: str, zone: str, group: str) -> dict[str, str]:
+        return row_by(rows, endpoint=endpoint, growth_zone=zone, cause_group=group)
+
+    inf_below_cong = cell("Cohort infant death", "Below empirical p10", "Congenital anomalies")
+    fet_below_cong = cell("Fetal death", "Below empirical p10", "Congenital anomalies")
+    fet_below_plac = cell("Fetal death", "Below empirical p10", "Placental/cord/membrane")
+    fet_above_hyd = cell("Fetal death", "Above empirical p90", "Haematologic/hydrops/IDM")
+    inf_above_hyd = cell("Cohort infant death", "Above empirical p90", "Haematologic/hydrops/IDM")
+
+    checks = [
+        ("below-p10 infant congenital share", fmt1(inf_below_cong["pct_of_zone_excess"])),
+        ("below-p10 infant congenital RR", fmt2(inf_below_cong["rate_ratio_vs_reference"])),
+        ("below-p10 fetal congenital RR", fmt2(fet_below_cong["rate_ratio_vs_reference"])),
+        ("below-p10 fetal placental share", fmt1(fet_below_plac["pct_of_zone_excess"])),
+        ("above-p90 fetal hydrops RR", fmt2(fet_above_hyd["rate_ratio_vs_reference"])),
+        ("above-p90 fetal hydrops share", fmt1(fet_above_hyd["pct_of_zone_excess"])),
+        ("above-p90 infant hydrops RR", fmt2(inf_above_hyd["rate_ratio_vs_reference"])),
+    ]
+    for label, token in checks:
+        require_contains(errors, main_text, token, label)
+
+
+def verify_disparity_claims(errors: list[str], main_text: str) -> None:
+    path = ROOT / "app_data" / "disparity_kitagawa_summary.csv"
+    if not path.exists():
+        return
+    rows = read_csv(path)
+    for endpoint, prefix in [("Cohort infant death", "infant"), ("Fetal death", "fetal")]:
+        row = row_by(rows, endpoint=endpoint)
+        for field, fmt, label in [
+            ("rate_ratio_black_white", fmt2, f"{prefix} disparity rate ratio"),
+            ("absolute_gap_per_1000", fmt2, f"{prefix} disparity gap"),
+            ("rate_pct_of_gap", fmt1, f"{prefix} disparity within-zone share"),
+            ("distribution_pct_of_gap", fmt1, f"{prefix} disparity distribution share"),
+        ]:
+            require_contains(errors, main_text, fmt(row[field]), label)
+
+
+def verify_covid_claims(errors: list[str], main_text: str) -> None:
+    path = ROOT / "app_data" / "covid_shift_tests.csv"
+    if not path.exists():
+        return
+    rows = read_csv(path)
+
+    def ror(outcome: str, zone: str) -> dict[str, str]:
+        for row in rows:
+            if (
+                row["outcome"] == outcome
+                and row["growth_zone"] == zone
+                and row["comparison"].startswith("Pandemic")
+            ):
+                return row
+        raise KeyError(f"missing pandemic shift row for {outcome} {zone}")
+
+    require_contains(
+        errors, main_text, fmt3(ror("Cohort infant death", "Below empirical p10")["ror"]),
+        "covid infant below-p10 pandemic RoR",
+    )
+    require_contains(
+        errors, main_text, fmt3(ror("Fetal death", "Below empirical p10")["ror"]),
+        "covid fetal below-p10 pandemic RoR",
+    )
+
+
+def verify_standards_claims(errors: list[str], main_text: str) -> None:
+    path = ROOT / "app_data" / "standards_adjudication.csv"
+    if not path.exists():
+        return
+    rows = read_csv(path)
+
+    def auc(outcome: str, standard: str) -> str:
+        return fmt3(row_by(rows, outcome=outcome, standard=standard)["validation_weighted_auc"])
+
+    checks = [
+        ("infant population standard AUC", auc("Cohort infant death", "Population (empirical, sex-specific)")),
+        ("infant WHO standard AUC", auc("Cohort infant death", "WHO fetal growth (EFW)")),
+        ("infant INTERGROWTH standard AUC", auc("Cohort infant death", "INTERGROWTH-21st (EFW)")),
+        ("fetal population standard AUC", auc("Fetal death", "Population (empirical, sex-specific)")),
+        ("fetal INTERGROWTH standard AUC", auc("Fetal death", "INTERGROWTH-21st (EFW)")),
+        ("infant customized standard AUC", auc("Cohort infant death", "Customized (sex + maternal race)")),
+        ("infant population (race cells) AUC", auc("Cohort infant death", "Population (sex-specific)")),
+        ("fetal customized standard AUC", auc("Fetal death", "Customized (sex + maternal race)")),
+    ]
+    for label, token in checks:
+        require_contains(errors, main_text, token, label)
+
+
+def verify_robustness_claims(errors: list[str], main_text: str) -> None:
+    path = ROOT / "app_data" / "robustness_multiverse_summary.csv"
+    if not path.exists():
+        return
+    rows = read_csv(path)
+    n_spec = rows[0]["n_specifications"] if rows else "0"
+    require_contains(errors, main_text, str(int(float(n_spec))), "multiverse specification count")
+    c4 = next((r for r in rows if r["conclusion"].startswith("C4")), None)
+    if c4 is not None:
+        require_contains(
+            errors, main_text, fmt1(100.0 * float(c4["fraction_specs_supporting"])),
+            "multiverse C4 support",
+        )
+
+
 def collect_errors() -> list[str]:
     errors: list[str] = []
     if not MAIN.exists():
@@ -210,6 +326,11 @@ def collect_errors() -> list[str]:
     verify_temporal_validation_claims(errors, main_text)
     verify_descriptive_stratification_claims(errors, main_text)
     verify_calibration_claims(errors, main_text_for_numbers)
+    verify_cause_specific_claims(errors, main_text_for_numbers)
+    verify_disparity_claims(errors, main_text_for_numbers)
+    verify_covid_claims(errors, main_text_for_numbers)
+    verify_standards_claims(errors, main_text_for_numbers)
+    verify_robustness_claims(errors, main_text_for_numbers)
     return errors
 
 

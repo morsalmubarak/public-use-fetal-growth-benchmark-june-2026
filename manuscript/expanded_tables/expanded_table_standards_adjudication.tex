@@ -1,0 +1,23 @@
+\begin{longtable}{lllll}
+\caption{Growth-standard adjudication by out-of-sample mortality discrimination. Each standard's relative size-for-gestational-age deviation is entered (with its absolute value, plus GA and GA\textasciicircum{}2) into a common grouped-binomial model trained on early years and validated on later years; the reported weighted AUC measures how well each standard ranks perinatal mortality.}\label{tab:standards_adjudication}\\
+\toprule
+comparison & outcome & standard & validation weighted auc & n validation cells \\
+\midrule
+\endfirsthead
+\toprule
+comparison & outcome & standard & validation weighted auc & n validation cells \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+External standards & Cohort infant death & Population (empirical, sex-specific) & 0.7809 & 2000 \\
+External standards & Cohort infant death & WHO fetal growth (EFW) & 0.7809 & 2000 \\
+External standards & Cohort infant death & INTERGROWTH-21st (EFW) & 0.7814 & 2000 \\
+External standards & Fetal death & Population (empirical, sex-specific) & 0.8858 & 2041 \\
+External standards & Fetal death & WHO fetal growth (EFW) & 0.8863 & 2041 \\
+External standards & Fetal death & INTERGROWTH-21st (EFW) & 0.8849 & 2041 \\
+Population vs customized (NH White + NH Black cells) & Cohort infant death & Population (sex-specific) & 0.7658 & 3029 \\
+Population vs customized (NH White + NH Black cells) & Cohort infant death & Customized (sex + maternal race) & 0.7625 & 3029 \\
+Population vs customized (NH White + NH Black cells) & Fetal death & Population (sex-specific) & 0.8761 & 3076 \\
+Population vs customized (NH White + NH Black cells) & Fetal death & Customized (sex + maternal race) & 0.8762 & 3076 \\
+\end{longtable}

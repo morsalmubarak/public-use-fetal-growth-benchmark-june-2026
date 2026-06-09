@@ -1,5 +1,7 @@
+.cache/
 data/raw/**/*.zip
 data/raw/**/*.txt
+data/raw/**/*.tsv
 data/raw/**/*.csv
 data/raw/**/*.xlsx
 data/raw/**/*.xls

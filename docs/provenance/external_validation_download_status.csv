@@ -1,0 +1,5 @@
+timestamp_utc,name,url,local_path,openly_downloadable,status,detail
+2026-06-09T21:42:37.480421+00:00,"WHO Mortality Database (perinatal/infant mortality, country-level)",https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/who-mort.zip,data/raw/external_validation/who_mortality_database.zip,yes,error,curl exited 56
+2026-06-09T21:42:37.480421+00:00,Eurostat infant mortality by characteristics (demo_minf),https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_minfind/?format=TSV,data/raw/external_validation/eurostat_infant_mortality.tsv,yes,downloaded,sha256=f3dd0f69e61684bd
+2026-06-09T21:42:37.480421+00:00,UK ONS birth characteristics / stillbirths by gestational age,https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages,data/raw/external_validation/ons_birth_characteristics.xlsx,manual,skipped,not openly downloadable
+2026-06-09T21:42:37.480421+00:00,Other national vital-statistics microdata (record-level GA x birthweight x outcome),(varies by country; typically requires a data-use agreement),data/raw/external_validation/<country>_microdata,no,skipped,not openly downloadable

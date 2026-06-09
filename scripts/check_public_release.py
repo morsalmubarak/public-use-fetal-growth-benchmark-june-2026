@@ -62,6 +62,12 @@ REQUIRED_APP_DATA = [
     "app_data/model_comparison.csv",
     "app_data/temporal_decision_curve.csv",
     "app_data/temporal_validation.csv",
+    "app_data/cause_excess_decomposition.csv",
+    "app_data/disparity_kitagawa_summary.csv",
+    "app_data/covid_shift_tests.csv",
+    "app_data/standards_adjudication.csv",
+    "app_data/robustness_multiverse_summary.csv",
+    "app_data/risk_calculator_coefficients.csv",
 ]
 
 REQUIRED_APP_ASSETS = [
