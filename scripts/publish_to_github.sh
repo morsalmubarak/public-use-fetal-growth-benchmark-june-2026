@@ -4,7 +4,7 @@
 set -euo pipefail
 
 REPO_NAME="${REPO_NAME:-public-use-fetal-growth-benchmark}"
-GITHUB_USER="${GITHUB_USER:-sadiqmubarak2008-lang}"
+GITHUB_USER="${GITHUB_USER:-mubarsad012}"
 REMOTE="https://github.com/${GITHUB_USER}/${REPO_NAME}.git"
 
 echo "==> Running release checks"

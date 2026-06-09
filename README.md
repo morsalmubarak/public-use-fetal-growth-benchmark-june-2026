@@ -131,8 +131,8 @@ python3 scripts/verify_final_packages.py
 
 | Surface | URL |
 |---------|-----|
-| GitHub repository | https://github.com/sadiqmubarak2008-lang/public-use-fetal-growth-benchmark |
-| GitHub Pages audit portal | https://sadiqmubarak2008-lang.github.io/public-use-fetal-growth-benchmark/ |
+| GitHub repository | https://github.com/mubarsad012/public-use-fetal-growth-benchmark |
+| GitHub Pages audit portal | https://mubarsad012.github.io/public-use-fetal-growth-benchmark/ |
 | Streamlit dashboard | https://public-use-fetal-growth-benchmark.streamlit.app/ |
 
 After deployment, record actual URLs and commit SHAs in
