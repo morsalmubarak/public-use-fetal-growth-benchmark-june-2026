@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reproducible public-data benchmark of birthweight-for-gestational-age deviations and infant/fetal mortality risk using 33M+ NCHS records.">
+  <title>Public-Use Fetal-Growth Benchmark | Audit Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f1720;
+      --muted: #4a5568;
+      --line: #d9e2ec;
+      --panel: #f8fafc;
+      --accent: #0b5f8a;
+      --accent-soft: #e6f4fa;
+      --warm: #9a4b1f;
+      --warm-soft: #fff4eb;
+      --ok: #0f6a45;
+      --bg: #ffffff;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.6; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    code, pre { font-family: var(--mono); font-size: 0.92em; }
+    code { background: #eef2f6; padding: 2px 6px; border-radius: 4px; }
+    pre { background: #0f1720; color: #e8eef4; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #fff8f3 100%);
+      padding: 48px 20px 36px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    main { padding: 36px 0 72px; }
+    h1 { margin: 0 0 10px; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; }
+    h2 { margin: 40px 0 14px; font-size: 1.5rem; letter-spacing: -0.01em; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .lead { max-width: 860px; color: var(--muted); font-size: 1.12rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 12px; font-size: 0.88rem; background: #fff;
+    }
+    .badge.ok { border-color: #b7e4c7; background: #edfbf3; color: var(--ok); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 10px;
+      background: var(--panel); padding: 18px;
+    }
+    .metric { display: block; font-size: 1.65rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+    .label { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--accent); border-color: var(--line); }
+    .note {
+      border-left: 4px solid var(--warm); padding: 14px 16px;
+      background: var(--warm-soft); color: #3d2918; margin: 20px 0; border-radius: 0 8px 8px 0;
+    }
+    .figure-grid img {
+      width: 100%; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff;
+    }
+    .figure-grid figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 0 40px; font-size: 0.92rem; }
+    @media (max-width: 900px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="badge ok">Public-data reproducibility portal</p>
+      <h1>Public-Use Fetal-Growth Benchmark</h1>
+      <p class="lead">
+        A record-level-derived U.S. NCHS aggregate-cell benchmark for
+        birthweight-for-gestational-age deviations, birth-cohort linked infant
+        mortality, period-linked sensitivity analyses, and delivery-based fetal
+        mortality surfaces — with full source-to-result auditability.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Author: Morsal Mubarak</span>
+        <span class="badge">33,589,282 natality records parsed</span>
+        <span class="badge">Deterministic pipeline</span>
+        <span class="badge">SHA-256 release manifest</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="streamlit-link" href="https://public-use-fetal-growth-benchmark.streamlit.app/" target="_blank" rel="noopener">Open interactive dashboard</a>
+        <a class="btn btn-secondary" id="github-link" href="https://github.com/sadiqmubarak2008-lang/public-use-fetal-growth-benchmark" target="_blank" rel="noopener">View GitHub repository</a>
+        <a class="btn btn-secondary" href="manuscript/main.tex">Read manuscript source</a>
+        <a class="btn btn-secondary" href="provenance/public_audit_protocol.md">External audit protocol</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="scale">
+      <h2 id="scale">Verified Public-Data Scale</h2>
+      <div class="grid-4">
+        <div class="card"><span class="metric">33,589,282</span><span class="label">NCHS natality records parsed</span></div>
+        <div class="card"><span class="metric">29,950,846</span><span class="label">birth-cohort denominator records</span></div>
+        <div class="card"><span class="metric">143,079</span><span class="label">cohort infant-death numerator records</span></div>
+        <div class="card"><span class="metric">498,185</span><span class="label">fetal-death source records parsed</span></div>
+      </div>
+      <p>
+        Counts are traced from fixed-width public-use ZIP archives through field maps,
+        singleton filters, cohort linkage rules, and aggregate-cell harmonization.
+        See <a href="provenance/complete_analysis_audit_trail.md">complete_analysis_audit_trail.md</a>
+        and <a href="provenance/source_to_result_map.csv">source_to_result_map.csv</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="findings">
+      <h2 id="findings">Main Auditable Findings</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Below-p10 mortality gradient</h3>
+          <p>Below-p10 cells had <strong>3.445×</strong> higher birth-cohort linked infant mortality (95% CI 3.395–3.495) and <strong>5.213×</strong> higher fetal mortality (95% CI 5.145–5.282) than empirical p10–p90 cells.</p>
+        </div>
+        <div class="card">
+          <h3>Above-p90 endpoint asymmetry</h3>
+          <p>Above-p90 cells showed modest cohort infant mortality elevation (RR 1.025) but clearer fetal mortality elevation (RR 1.315). Reported as descriptive endpoint comparison, not causality.</p>
+        </div>
+        <div class="card">
+          <h3>BCA proxy benchmark equivalence</h3>
+          <p>In temporal validation, BCA and log-residual models matched closely (cohort infant AUC 0.777 vs 0.777; fetal AUC 0.879 vs 0.879). Interpreted as compact benchmark equation, not biological proof.</p>
+        </div>
+        <div class="card">
+          <h3>Risk concentration in held-out years</h3>
+          <p>Highest BCA-predicted risk decile captured 52.6% of cohort infant deaths and 73.7% of fetal deaths. Calibration and decision-curve tables are in the supplement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="figures">
+      <h2 id="figures">Figure Gallery</h2>
+      <div class="grid-2 figure-grid">
+        <figure>
+          <img src="assets/live_birth_density.png" alt="Live-birth density by gestational age and birthweight band">
+          <figcaption>Singleton live-birth density (record-level NCHS natality).</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/infant_mortality_surface.png" alt="Birth-cohort infant mortality surface">
+          <figcaption>Birth-cohort linked infant mortality surface, 2016–2023 cohorts.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fetal_mortality_surface.png" alt="Delivery-based fetal mortality surface">
+          <figcaption>Delivery-based fetal mortality surface (not a fetuses-at-risk hazard).</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/growth_zone_rate_ratios.png" alt="Growth-zone mortality rate ratios">
+          <figcaption>Empirical growth-zone rate ratios with p10–p90 reference.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="audit">
+      <h2 id="audit">Audit Entry Points</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Manuscript</h3>
+          <p><a href="manuscript/main.tex">main.tex</a></p>
+          <p><a href="manuscript/supplement.tex">supplement.tex</a></p>
+          <p><a href="public_research_portfolio.md">Research portfolio summary</a></p>
+        </div>
+        <div class="card">
+          <h3>Provenance</h3>
+          <p><a href="provenance/public_audit_protocol.md">public_audit_protocol.md</a></p>
+          <p><a href="provenance/complete_analysis_audit_trail.md">complete_analysis_audit_trail.md</a></p>
+          <p><a href="provenance/source_to_result_map.csv">source_to_result_map.csv</a></p>
+        </div>
+        <div class="card">
+          <h3>Receipts</h3>
+          <p><a href="provenance/public_data_manifest.csv">public_data_manifest.csv</a></p>
+          <p><a href="provenance/public_release_manifest_20260603.csv">public_release_manifest_20260603.csv</a></p>
+          <p><a href="provenance/final_release_verification_report.md">final_release_verification_report.md</a></p>
+          <p><a href="provenance/deployment_receipts_template.md">deployment_receipts_template.md</a></p>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Interpretation boundary:</strong> this package does not establish
+        individual-level causality, cellular mechanism, clinical replacement of
+        existing growth standards, or a prospective fetuses-at-risk survival hazard.
+        The BCA component is a dimensionless biomass proxy benchmark.
+      </div>
+    </section>
+
+    <section aria-labelledby="commands">
+      <h2 id="commands">Regeneration Commands</h2>
+      <p>Full local regeneration requires public raw files listed in <code>docs/provenance/public_data_manifest.csv</code>.</p>
+      <pre><code>make all-checks
+python3 scripts/check_public_data_package.py
+python3 scripts/check_zip_integrity.py
+python3 scripts/run_expanded_public_data_analysis.py
+python3 scripts/verify_manuscript_claims.py
+python3 scripts/generate_release_manifest.py</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Morsal Mubarak · Independent research project · All reported outcome data are
+      public-source or deterministic derived values documented in the repository.
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+name: Validate public release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas
+
+      - name: Compile Python files
+        run: |
+          python -m py_compile \
+            streamlit_app.py \
+            src/dashboard_utils.py \
+            scripts/bca_equations.py \
+            scripts/check_public_release.py \
+            scripts/generate_final_verification_report.py \
+            scripts/generate_release_manifest.py \
+            scripts/run_public_release_audit.py \
+            scripts/run_expanded_public_data_analysis.py \
+            scripts/run_wonder_analysis.py \
+            scripts/sync_dashboard_summary.py
+          for f in pages/*.py; do python -m py_compile "$f"; done
+
+      - name: Validate public-release package
+        run: |
+          python scripts/run_public_release_audit.py
+
+      - name: Validate dashboard summary data
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+
+          files = sorted(Path("app_data").glob("*.csv"))
+          if len(files) < 8:
+              raise SystemExit(f"Expected at least 8 dashboard CSV files, found {len(files)}")
+          for path in files:
+              df = pd.read_csv(path)
+              if df.empty:
+                  raise SystemExit(f"Dashboard CSV is empty: {path}")
+              print(path, df.shape)
+          PY

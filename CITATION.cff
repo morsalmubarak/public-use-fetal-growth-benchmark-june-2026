@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the manuscript and repository release."
+title: "Record-Level-Derived Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations for Fetal and Birth-Cohort Linked Infant Mortality Risk"
+version: "2026.06.03"
+date-released: "2026-06-03"
+authors:
+  - family-names: "Mubarak"
+    given-names: "Morsal"
+repository-code: "https://github.com/sadiqmubarak2008-lang/public-use-fetal-growth-benchmark"
+url: "https://github.com/sadiqmubarak2008-lang/public-use-fetal-growth-benchmark"
+abstract: "A reproducible public-use NCHS aggregate-cell benchmark for comparing birthweight-for-gestational-age deviation metrics, including a Binary Cellular Analysis proxy residual, against fetal and birth-cohort linked infant mortality surfaces."
+keywords:
+  - fetal growth
+  - birthweight
+  - infant mortality
+  - fetal death
+  - public-use data
+  - NCHS
+  - reproducible research
+license: "MIT"

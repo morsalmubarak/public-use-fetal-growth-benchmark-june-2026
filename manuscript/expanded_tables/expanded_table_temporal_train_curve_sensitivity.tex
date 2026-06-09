@@ -1,0 +1,33 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}@{}}
+\caption{Temporal sensitivity refitting expected-size curves on training-period natality data before validating on held-out later years.} \label{tab:temporal_train_curve_sensitivity} \\
+\toprule
+Validation design & Outcome & Model & Validation Brier & Validation AUC & Validation -2LL \\
+\midrule
+\endfirsthead
+\caption[]{Temporal sensitivity refitting expected-size curves on training-period natality data before validating on held-out later years.} \\
+\toprule
+Validation design & Outcome & Model & Validation Brier & Validation AUC & Validation -2LL \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Cohort infant death train-period expected-size curves & Cohort infant death & GA only & 3.45e-05 & 0.746 & 426984.1 \\
+Cohort infant death train-period expected-size curves & Cohort infant death & GA + p10/p90 & 2.13e-05 & 0.769 & 420644.3 \\
+Cohort infant death train-period expected-size curves & Cohort infant death & GA + log residual & 2.70e-05 & 0.777 & 418695.4 \\
+Cohort infant death train-period expected-size curves & Cohort infant death & GA + BCA residual & 2.68e-05 & 0.777 & 418567.5 \\
+Cohort infant death train-period expected-size curves & Cohort infant death & GA + BW surface & 2.13e-05 & 0.779 & 417171.0 \\
+Fetal death train-period expected-size curves & Fetal death & GA only & 7.27e-05 & 0.864 & 311840.8 \\
+Fetal death train-period expected-size curves & Fetal death & GA + p10/p90 & 3.99e-05 & 0.875 & 305943.3 \\
+Fetal death train-period expected-size curves & Fetal death & GA + log residual & 2.43e-05 & 0.879 & 302708.6 \\
+Fetal death train-period expected-size curves & Fetal death & GA + BCA residual & 2.33e-05 & 0.879 & 302764.0 \\
+Fetal death train-period expected-size curves & Fetal death & GA + BW surface & 3.53e-05 & 0.882 & 302285.4 \\
+\end{longtable}
+\endgroup

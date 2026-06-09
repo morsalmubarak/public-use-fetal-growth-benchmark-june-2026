@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{Supplementary Data Files For The Expanded Public-Data Fetal Growth Analysis}
+\author{Morsal Mubarak}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Supplementary Tables}
+\input{tables/table_data_inventory.tex}
+\input{tables/table_wonder_export_inventory.tex}
+\input{tables/table_record_counts_by_file.tex}
+\input{tables/table_count_flow.tex}
+\input{tables/table_fixed_width_field_map.tex}
+\input{tables/table_denominator_concordance.tex}
+\input{tables/table_bca_proxy_parameters.tex}
+\input{tables/table_temporal_validation.tex}
+\input{tables/table_temporal_calibration_deciles.tex}
+\input{tables/table_temporal_train_curve_sensitivity.tex}
+\input{tables/table_leave_one_year_out_validation.tex}
+\input{tables/table_temporal_decision_curve.tex}
+\input{tables/table_year_fixed_effect_sensitivity.tex}
+\input{tables/table_reporting_checklist.tex}
+\input{tables/table_infant_endpoint_comparison.tex}
+\input{tables/table_infant_period_weight_sensitivity.tex}
+\input{tables/table_residual_bins.tex}
+\input{tables/table_covariate_bmi.tex}
+\input{tables/table_covariate_conditions.tex}
+\input{tables/table_covariate_race_ethnicity.tex}
+\input{tables/table_external_efw_comparison.tex}
+\input{tables/table_biometry_standards.tex}
+\input{tables/table_correlation_summary.tex}
+\input{tables/table_age_at_infant_death.tex}
+\input{tables/table_infant_cause_recodes.tex}
+\input{tables/table_fetal_initiating_causes.tex}
+\input{tables/table_source_pdf_inventory.tex}
+
+\section{Supplementary Figures}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig6_covariate_rate_ratios.png}
+\caption{Selected descriptive covariate-specific mortality rate ratios. Race/ethnicity is treated as a social and clinical stratification variable, not a genetic explanation. These are not adjusted or causal estimates.}
+\label{suppfig:covariates}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig2_us_growth_vs_external_efw.png}
+\caption{Record-level U.S. birthweight curves, log-cubic expected-size curves, BCA proxy expected-size curves, and WHO/INTERGROWTH estimated fetal-weight references. Birthweight at delivery and ultrasound EFW are not identical; this figure is a reference-alignment and model-comparison check, not a claim of interchangeability or a clinical ranking of standards.}
+\label{suppfig:external_efw}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig7_external_standard_differences.png}
+\caption{Differences between external fetal-weight reference medians and U.S. birthweight medians at selected gestational ages. This figure is a reference-alignment check, not a clinical ranking of standards.}
+\label{suppfig:standard_diffs}
+\end{figure}
+
+\clearpage
+\section{Data Authenticity}
+The expanded analysis uses public source files and generated aggregate analysis
+tables. No simulated or invented outcome data are used.
+
+Data authenticity audit:
+\begin{verbatim}
+docs/provenance/expanded_data_authenticity_audit.md
+\end{verbatim}
+
+SHA-256 hashes:
+\begin{verbatim}
+docs/provenance/expanded_analysis_hashes_sha256.txt
+\end{verbatim}
+
+\section{Reproducibility}
+The expanded analysis is regenerated with:
+\begin{verbatim}
+python3 scripts/run_expanded_public_data_analysis.py
+\end{verbatim}
+The stage-1 WONDER analysis is regenerated with:
+\begin{verbatim}
+python3 scripts/run_wonder_analysis.py
+\end{verbatim}
+ZIP integrity is checked with:
+\begin{verbatim}
+python3 scripts/check_zip_integrity.py
+\end{verbatim}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,12 @@
+TEST data/raw/nchs_natality/us_data/Nat2016us.zip
+FAIL data/raw/nchs_natality/us_data/Nat2016us.zip
+TEST data/raw/nchs_natality/us_data/Nat2017us.zip
+FAIL data/raw/nchs_natality/us_data/Nat2017us.zip
+TEST data/raw/nchs_natality/us_data/Nat2020us.zip
+FAIL data/raw/nchs_natality/us_data/Nat2020us.zip
+TEST data/raw/nchs_natality/us_data/Nat2021us.zip
+FAIL data/raw/nchs_natality/us_data/Nat2021us.zip
+TEST data/raw/nchs_natality/us_data/Nat2023us.zip
+FAIL data/raw/nchs_natality/us_data/Nat2023us.zip
+TEST data/raw/nchs_natality/us_data/Nat2024us.zip
+FAIL data/raw/nchs_natality/us_data/Nat2024us.zip

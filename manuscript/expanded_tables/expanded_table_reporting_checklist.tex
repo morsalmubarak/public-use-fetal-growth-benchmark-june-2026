@@ -1,0 +1,30 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.287\linewidth}>{\raggedright\arraybackslash}p{0.287\linewidth}>{\raggedright\arraybackslash}p{0.287\linewidth}@{}}
+\caption{RECORD/STROBE-style reporting checklist for public routinely collected data.} \label{tab:reporting_checklist} \\
+\toprule
+Reporting domain & Location & Audit response \\
+\midrule
+\endfirsthead
+\caption[]{RECORD/STROBE-style reporting checklist for public routinely collected data.} \\
+\toprule
+Reporting domain & Location & Audit response \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Data source & Data; Supplementary Tables 1-4 & Public NCHS natality, period/cohort linked birth-infant death, fetal-death files, CDC WONDER exports, and public fetal-growth standards are listed with local paths and roles. \\
+Linkage and aggregation & Methods; Count-flow table & Records are not treated as private individual data; they are collapsed into year/sex/gestational-age/100-g aggregate cells before outcome modeling. \\
+Eligibility & Methods; Supplementary field map & Primary analyses restrict to singleton records with usable sex, obstetric-estimate gestational age, and birthweight or delivery weight. \\
+Cohort-linked design & Methods; Limitations & Primary infant mortality uses user-created birth-cohort linked cells. Period-linked weighted RECWT analyses are retained only as sensitivity checks. \\
+Fetal-death denominator & Methods; Limitations & Fetal surfaces use fetal deaths divided by fetal deaths plus matched live births and are described as delivery-based mortality surfaces, not prospective hazards. \\
+Sparse cells and privacy & Methods; Limitations & Model comparisons restrict to cells with denominator $>$=50 and exclude internally inconsistent weighted cells; CDC WONDER suppression/privacy limits are not treated as individual evidence. \\
+Code and provenance & Ethics/Data Availability; Supplement; Audit trail & Scripts, processed CSVs, source inventory, SHA-256 hashes, ZIP integrity checks, and regeneration commands are packaged with the deliverable. \\
+\end{longtable}
+\endgroup

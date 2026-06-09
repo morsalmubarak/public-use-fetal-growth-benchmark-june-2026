@@ -1,0 +1,33 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}@{}}
+\caption{In-sample sensitivity adding calendar-year fixed effects. This checks whether benchmark patterns persist after absorbing year-to-year shifts.} \label{tab:year_fixed_effect_sensitivity} \\
+\toprule
+Outcome & Model & AIC & Brier & Weighted AUC & Pseudo R2 \\
+\midrule
+\endfirsthead
+\caption[]{In-sample sensitivity adding calendar-year fixed effects. This checks whether benchmark patterns persist after absorbing year-to-year shifts.} \\
+\toprule
+Outcome & Model & AIC & Brier & Weighted AUC & Pseudo R2 \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Cohort infant death & GA only + year FE & 959600.4 & 3.47e-05 & 0.748 & 0.817 \\
+Cohort infant death & GA + p10/p90 + year FE & 942100.7 & 2.25e-05 & 0.773 & 0.898 \\
+Cohort infant death & GA + log residual + year FE & 936323.6 & 2.61e-05 & 0.780 & 0.924 \\
+Cohort infant death & GA + BCA residual + year FE & 935928.8 & 2.56e-05 & 0.780 & 0.926 \\
+Cohort infant death & GA + BW surface + year FE & 931864.8 & 2.14e-05 & 0.782 & 0.945 \\
+Fetal death & GA only + year FE & 815316.1 & 9.07e-05 & 0.869 & 0.855 \\
+Fetal death & GA + p10/p90 + year FE & 792690.5 & 4.48e-05 & 0.880 & 0.914 \\
+Fetal death & GA + log residual + year FE & 780436.4 & 2.03e-05 & 0.884 & 0.946 \\
+Fetal death & GA + BCA residual + year FE & 780345.5 & 1.92e-05 & 0.884 & 0.947 \\
+Fetal death & GA + BW surface + year FE & 780842.9 & 4.12e-05 & 0.887 & 0.945 \\
+\end{longtable}
+\endgroup

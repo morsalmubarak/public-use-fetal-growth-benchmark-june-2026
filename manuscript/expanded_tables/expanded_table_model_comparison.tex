@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{In-sample aggregate-cell mortality model comparison. GA-only includes gestational age and gestational age squared; all non-GA-only rows also include sex. Cohort infant models use unweighted birth-cohort linked deaths; period-linked weighted models are reported only as sensitivity checks. Weighted AUC reconstructs positive event weights and negative non-event weights from each aggregate cell; full formulas are described in Methods. Cohort infant models used 6,111 cells, 99,253.0 deaths, and 28,750,979 denominator observations; Fetal models used 7,007 cells, 96,602.0 deaths, and 32,419,577 denominator observations.}
+\label{tab:model_comparison}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Outcome & Model & AIC & Brier & Weighted AUC & Pseudo R2 \\
+\midrule
+Cohort infant death & GA only & 959671.6 & 3.48e-05 & 0.747 & 0.816 \\
+Cohort infant death & GA + p10/p90 & 942163.4 & 2.26e-05 & 0.772 & 0.897 \\
+Cohort infant death & GA + log residual & 936381.2 & 2.62e-05 & 0.780 & 0.924 \\
+Cohort infant death & GA + BCA residual & 935988.0 & 2.58e-05 & 0.780 & 0.926 \\
+Cohort infant death & GA + BW surface & 931911.0 & 2.15e-05 & 0.782 & 0.945 \\
+Fetal death & GA only & 815565.2 & 9.05e-05 & 0.868 & 0.854 \\
+Fetal death & GA + p10/p90 & 792927.0 & 4.49e-05 & 0.880 & 0.913 \\
+Fetal death & GA + log residual & 780655.7 & 2.04e-05 & 0.884 & 0.946 \\
+Fetal death & GA + BCA residual & 780570.6 & 1.93e-05 & 0.884 & 0.946 \\
+Fetal death & GA + BW surface & 781015.2 & 4.12e-05 & 0.887 & 0.945 \\
+\bottomrule
+\end{tabular}
+\end{table}

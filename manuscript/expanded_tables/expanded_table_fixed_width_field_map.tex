@@ -1,0 +1,45 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}@{}}
+\caption{Fixed-width fields used for the record-level extraction.} \label{tab:field_map} \\
+\toprule
+file family & variable & position & role \\
+\midrule
+\endfirsthead
+\caption[]{Fixed-width fields used for the record-level extraction.} \\
+\toprule
+file family & variable & position & role \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Natality & sex & 475 & sex-specific growth modeling \\
+Natality & DPLURAL & 454 & singleton restriction \\
+Natality & OEGest\_Comb & 499-500 & gestational-age axis \\
+Natality & DBWT & 504-507 & live-birth birthweight \\
+Linked denominator / linked numerator & sex & 475 & sex-specific linked-birth modeling \\
+Linked denominator / linked numerator & DPLURAL & 454 & singleton restriction \\
+Linked denominator / linked numerator & OEGest\_Comb & 499-500 & gestational-age axis \\
+Linked denominator / linked numerator & BRTHWGT & 512-515 & linked-file birthweight \\
+Cohort linked denominator / numerator & DOB\_YY & 9-12 & birth-cohort numerator filtering \\
+Cohort linked denominator / numerator & RESTATUS & 104 & resident-record filtering for user-created cohort file \\
+Cohort linked denominator / numerator & CO\_SEQNUM / CO\_YOD & 365-371 / 372-375 & NCHS cohort linkage identifiers documented for user-created cohort files \\
+Natality/linked birth covariates & MRACEHISP & 117 & social/demographic stratification \\
+Natality/linked birth covariates & CIG\_REC & 269 & smoking stratification \\
+Natality/linked birth covariates & BMI\_R & 287 & BMI stratification \\
+Linked infant death numerator & AGEDX & 1356-1358 & age-at-death subgroup \\
+Linked infant death numerator & UCODR130 & 1373-1375 & cause-of-death subgroup \\
+Linked infant death numerator & RECWT & 1377-1384 & period-linked numerator weighting; creates non-integer death counts \\
+Fetal death & sex & 316 & sex-specific fetal-death surface \\
+Fetal death & DPLURAL & 301 & singleton restriction \\
+Fetal death & OEGest\_Comb & 340-341 & gestational-age axis \\
+Fetal death & DBWT & 349-352 & delivery-weight axis \\
+Fetal death & IICOD & 2603-2607 & initiating cause of fetal death \\
+\end{longtable}
+\endgroup

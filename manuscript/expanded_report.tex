@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{setspace}
+\usepackage{authblk}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\title{A Reproducible Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations and Infant/Fetal Mortality Risk}
+\author[1]{Morsal Mubarak}
+\affil[1]{Independent research project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Background:} Birthweight-for-gestational-age deviations, small-for-gestational-age (SGA) classifications, and large-for-gestational-age (LGA) classifications are established markers of perinatal risk, but most public analyses begin from processed tables rather than auditable record-level public-use files. The contribution tested here is whether raw NCHS public-use records can be converted into a reproducible national aggregate-cell benchmark for comparing fetal-growth deviation metrics against birth-cohort linked infant and delivery-based fetal mortality surfaces.
+
+\textbf{Objective:} To build a public-data aggregate-cell benchmark using CDC WONDER aggregate exports, record-level NCHS natality files, linked birth--infant death files, fetal-death files, WHO fetal-growth charts, INTERGROWTH-21st standards, NICHD fetal-growth calculator tables, and the cited fetal-growth and BCA literature.
+
+\textbf{Methods:} We streamed fixed-width NCHS public-use files directly from ZIP archives, extracted singleton gestational-age/weight/sex cells, created birth-cohort linked infant-death cells from denominator and two-year numerator files, and built national live-birth, cohort-linked infant-death, period-linked sensitivity, and delivery-based fetal-death surfaces. We fit two sex-specific expected-birthweight models: a log-cubic baseline and a direct proxy equation based on a Binary Cellular Analysis (BCA) framework described by Michaelson and coauthors, using a dimensionless biomass proxy $N^*=W/3500\mathrm{g}$. We derived gestational-age/birthweight aggregate-cell residuals, compared empirical p10/p90 zones with residual-based risk metrics, performed in-sample, leave-one-year-out, and temporal out-of-sample benchmarks, and aligned U.S. birthweight curves with WHO, INTERGROWTH, and NICHD reference materials. Reproducibility checks included source manifests, fixed-width field maps, count-flow tables, hash files, and a source-to-result audit trail.
+
+\textbf{Results:} The extraction represented 33,589,282 natality records, 29,633,197 period linked denominator records, 163,804 period linked infant-death numerator records, 29,950,846 cohort denominator records, 143,079 cohort-filtered infant-death numerator records, and 498,185 fetal-death records. Below-p10 cells had 3.445-fold higher birth-cohort infant mortality (95\% CI 3.395--3.495) and 5.213-fold higher fetal mortality (95\% CI 5.145--5.282) than p10--p90 cells. Above-p90 cells showed endpoint asymmetry: cohort infant mortality was only modestly elevated (RR 1.025), whereas fetal mortality was more clearly elevated (RR 1.315). In temporal validation, the BCA residual matched the log-residual model closely for cohort infant mortality (AUC 0.777 versus 0.777) and fetal mortality (AUC 0.879 versus 0.879), while remaining close to flexible birthweight-surface benchmarks.
+
+\textbf{Conclusions:} This study provides a reproducible public-data aggregate-cell benchmark for testing growth metrics across cohort infant, period sensitivity, and fetal endpoints. The most interpretable new signal is endpoint-specific: above-p90 cells were more strongly associated with delivery-based fetal mortality than with birth-cohort infant mortality. The BCA proxy is best understood as a compact benchmark residual that performs similarly to a conventional log-cubic residual in held-out national data.
+\end{abstract}
+
+\section*{Plain-Language Summary}
+This study converts raw public U.S. vital-statistics files into auditable maps of mortality risk by gestational age, sex, and birthweight band. Low birthweight for gestational age marked substantially higher risk in both birth-cohort linked infant mortality and delivery-based fetal mortality. High birthweight for gestational age showed a different pattern: above-p90 cells had only modestly elevated cohort infant mortality but more clearly elevated fetal mortality. A compact BCA-inspired growth proxy performed nearly the same as a standard empirical residual model in held-out years, making it useful as a benchmarked comparison equation.
+
+\section*{What This Study Adds}
+\begin{itemize}
+\item It provides a public-use NCHS benchmark that starts from fixed-width natality, linked birth--infant death, and fetal-death source files rather than from preprocessed summary tables.
+\item It separates birth-cohort linked infant mortality, period-linked infant mortality sensitivity, and delivery-based fetal mortality in one auditable denominator framework.
+\item It compares empirical p10/p90 zones, compact log-cubic residuals, a BCA proxy residual, and flexible birthweight-surface models using temporal validation, leave-one-year-out validation, calibration summaries, and decision-curve summaries.
+\item It identifies two directly supported endpoint-comparison signals: above-p90 risk is more elevated for delivery-based fetal mortality than for birth-cohort infant mortality, and the BCA proxy residual closely matches the log-cubic residual in held-out validation.
+\end{itemize}
+
+\section{Introduction}
+Fetal-growth assessment remains shaped by a practical clinical and public-health problem: universal standards simplify comparison, local references may better represent the measured population, and outcome-defined curves may better identify pregnancies and infants at greatest risk \citep{Alexander1996,Alexander1999,Oken2003,Grantz2021,Intergrowth2014,WHO2017,NICHD2015,FROGS2025}. The central question is not whether a curve is mathematically elegant, but whether deviations from that curve separate materially different fetal and infant mortality surfaces.
+
+The association between SGA status and adverse perinatal outcome is already established \citep{Alexander1996,Alexander1999,Oken2003,USvsIntergrowth2015,StillbirthCentiles2024}. The unresolved methods problem is reproducibility and denominator clarity: public NCHS files contain natality records, period-linked infant-death records, birth-cohort linked infant-death records, and fetal-death records that answer related but non-identical questions. A single growth category can therefore have different meanings depending on whether the endpoint is fetal death at delivery, infant death after live birth, or a period-linked weighted sensitivity endpoint.
+
+This study addresses that gap by building a record-level-derived public-data benchmark that keeps those endpoint definitions separate. Each mortality surface can be traced from public fixed-width source files through field extraction, filtering, aggregation, modeling, validation, and final tables. Within that framework, the above-p90 finding is the clearest endpoint-specific result: high birthweight-for-gestational-age cells were more strongly associated with delivery-based fetal mortality than with birth-cohort infant mortality. The BCA proxy comparison is secondary. BCA refers here to a Binary Cellular Analysis framework described by Michaelson and coauthors \citep{Gu2025BCAII,Gu2025BCAIII}; in this study it is implemented as a scaled biomass proxy equation and benchmarked against conventional residual and birthweight-surface models.
+
+\section{Data}
+All analyses use public source files listed in the project manifest. The NCHS natality, linked birth--infant death, and fetal-death files were streamed directly from public-use ZIP files \citep{NCHSVitalStats,NCHSNatality2024,NCHSLinked2024,NCHSFetal2024}. WHO, INTERGROWTH-21st, and NICHD fetal-growth standards were extracted from downloaded public spreadsheets, PDFs, DOCX files, and calculators \citep{Intergrowth2014,WHO2017,NICHD2015,Hadlock1984}. Grantz and the BCA manuscripts/preprints were used as cited conceptual and literature sources rather than as outcome data \citep{Grantz2021,Gu2025BCAII,Gu2025BCAIII}. The provenance audit documents that reported outcome values are derived from public source files or deterministic transformations of those files.
+
+Denominator concordance checks directly test whether the record-level parsing is internally consistent across NCHS file families. The full source inventory, CDC WONDER cross-checks, record counts, and fixed-width field map are reported in the supplement to preserve auditability without overloading the main text.
+
+Full extraction counts describe parsed public-use records passing broad source-specific filters. Table~\ref{tab:count_flow} separates raw source records, singleton valid natality rows, period linked rows, user-created birth-cohort linked rows, fetal-death rows, harmonized model-ready aggregate cells, and model-comparison cells. This separation is important because infant and fetal analyses use different denominator concepts: primary infant mortality uses 2016--2023 birth-cohort linked denominator birth cells, period-linked weighted cells are retained as sensitivity checks, and fetal mortality uses 2016--2024 natality live births plus fetal deaths. The model-ready analytic cell file contains 19,166 joined cells, including 28,872,085 cohort-linked infant denominator births, 143,077 cohort infant deaths, 32,448,118 fetal-period natality births, 179,027 fetal deaths, and 32,627,145 fetal-denominator observations.
+
+\input{tables/table_count_flow.tex}
+\input{tables/table_denominator_concordance.tex}
+
+\section{Methods}
+We restricted the primary analysis to singleton live births and singleton fetal deaths with usable sex, obstetric-estimate gestational age, and birthweight or delivery weight. Record-level fixed-width NCHS files were streamed from the original public ZIP archives and collapsed into auditable gestational-age, sex, year, and 100-g weight-band cells. In this manuscript, an aggregate cell or aggregate bin means one unique combination of year, sex, completed gestational week, and 100-g weight band, with events and denominators summed inside that cell. The primary infant endpoint used user-created birth-cohort linked files: the cohort-year denominator file was combined with numerator files from the birth year and following year after filtering deaths to infants born in the cohort year. NCHS states that birth cohort files follow infants born in a given year and are preferred for multivariate and some detailed analyses; for cohort file use, the period record weight RECWT should not be applied \citep{NCHSLinkedWeb,NCHSLinked2024}. Period-linked weighted infant-death cells are retained only as a sensitivity endpoint.
+
+Fetal-death records were matched to live births in the same year, sex, gestational-age, and weight band. NCHS fetal mortality rates conventionally use fetal deaths at 20 weeks or more per 1,000 live births plus fetal deaths at 20 weeks or more \citep{NCHSFetal2024,GregoryBarfield2024}. The main fetal tables here are restricted to 24--42 completed weeks and estimate delivery-based, weight-band-specific mortality surfaces. This denominator is distinct from a fetuses-at-risk survival formulation \citep{FetusesAtRisk2018}.
+
+Two expected-size models were fit to record-level national mean birthweight from 22--42 completed weeks. The first was the prior compact sex-specific log-cubic baseline. The second implemented a BCA age-size equation as a competing public-data proxy model. The public-data state variable was defined as a dimensionless biomass proxy, $N^*=W/3500\mathrm{g}$, where $W$ is birthweight or delivery weight in grams. The 3500-g denominator is a fixed scaling convention near typical term birthweight that places $N^*$ on an interpretable order-one scale; it is not treated as a biological constant. The BCA proxy model used the mitotic fraction equation $m=a^{(N^*)^b}$, the growth equation $dN^*/dt=(\ln 2/c)N^*a^{(N^*)^b}$, and the integrated age-size form
+\[
+t(N^*) = t_0 + \frac{c}{b\ln 2}\left(\mathrm{Ei}\left[\eta (N^*)^b\right]-\mathrm{Ei}\left[\eta\right]\right), \quad \eta=-\ln(a).
+\]
+Here $a$ is raised to the power $(N^*)^b$; it is not multiplied by $(N^*)^b$. Parameters were fit separately by sex, and the integrated equation was inverted numerically to obtain BCA-expected weight at each completed gestational week. The fitted offset $t_0$ absorbs gestational-age origin and the public-data scaling convention. The fitted BCA proxy parameters are reported in the supplement as public-data curve-fit parameters.
+
+Root mean squared error (RMSE) and mean absolute percentage error (MAPE) for expected-size curves were weighted by births; log R2 was calculated on the sex-specific gestational-week mean points. Residuals were calculated as observed minus expected weight and as relative residuals scaled by expected weight for both the log-cubic and BCA proxy models. We compared empirical p10/p90 zones, residual bins, and aggregate-cell mortality models for infant and fetal mortality surfaces. For fetal-death analyses, empirical growth zones were assigned by comparing delivery-weight band midpoints with sex- and gestational-age-specific live-birth p10 and p90 thresholds, including fetal-death cells with no live births in the same year/sex/gestational-age/weight band. Growth-zone mortality summaries were restricted to 24--42 completed weeks and cells with positive denominators. Model-comparison generalized linear models were restricted to 24--42 completed weeks and cells with denominator at least 50, and excluded sparse or internally inconsistent aggregate cells, including period-linked infant-death cells where weighted deaths exceeded denominators.
+
+Mortality rates were modeled using grouped-binomial generalized linear models with aggregate-cell death rates as the response and aggregate-cell denominators as variance weights. This is the aggregate-cell analogue of modeling events and non-events. Primary cohort infant models use unweighted linked infant deaths. Period-linked sensitivity models use RECWT and may contain non-integer weighted events, so period sensitivity likelihood metrics are interpreted as weighted grouped-binomial pseudo-likelihood benchmarks rather than likelihoods for separate persons. For model comparison, the GA-only baseline included gestational age and gestational age squared. The p10/p90, residual, BCA residual, and birthweight-surface models additionally included fetal/infant sex as a covariate. In-sample model performance was summarized with Akaike information criterion (AIC), Brier score, weighted area under the receiver operating characteristic curve (AUC), and deviance pseudo-R2, calculated as 1 minus residual deviance divided by null deviance. Weighted AUC reconstructed positive event weights and negative non-event weights from each aggregate cell. Brier scores are denominator-weighted mean squared errors and are small in absolute scale because fetal and infant deaths are rare events. Temporal validation trained cohort infant models on 2016--2020 and fetal models on 2016--2021, then evaluated cohort infant models on 2021--2023 and fetal models on 2022--2024 cells. Validation performance was summarized with denominator-weighted Brier score, weighted AUC, and validation negative two log-likelihood rather than AIC. Leave-one-year-out validation, calibration deciles, and decision-curve style net-benefit summaries are reported in the supplement. Model abbreviations are GA only, GA + p10/p90, GA + log residual, GA + BCA residual, and GA + BW surface.
+
+Rate-ratio 95\% confidence intervals for empirical growth zones were calculated on the log-risk-ratio scale using the aggregate death counts and denominators, with the empirical p10--p90 zone as the reference. Primary infant growth-zone summaries use birth-cohort linked deaths and denominators. Period-linked weighted summaries and the sensitivity excluding period cells where weighted deaths exceed same-cell linked denominator births are reported in the supplement.
+
+Covariate-stratified rates are included as descriptive feasibility and sensitivity results and are reported in the supplement rather than the main results. They summarize public-data strata for future adjusted work. Race/ethnicity is treated as social and clinical stratification, not as genetic explanation.
+
+The supplement provides the complete source inventory, record counts, field map, BCA proxy-parameter table, temporal validation and sensitivity tables, leave-one-year-out validation, decision-curve summaries, infant endpoint sensitivity, residual-bin rates, covariate summaries, external-standard tables, cause-of-death summaries, a RECORD/STROBE-style reporting checklist, provenance audit, file hashes, and exact regeneration commands \citep{STROBE2007,RECORD2015}.
+
+\subsection{Ethics, Funding, Conflicts, And Data Availability}
+This study used publicly available, de-identified public-use vital statistics data and public fetal-growth standard files. It did not involve interaction with human participants or identifiable private information and did not require institutional review board approval. No external funding was received for this independent analysis. The author declares no conflicts of interest. Morsal Mubarak performed the study conception, public-data compilation, analysis design, code execution, audit-trail preparation, and manuscript drafting. All source datasets are public. Analysis scripts, processed audit CSVs, provenance audit files, SHA-256 hashes, and regeneration commands are documented in the supplement. A final GitHub, Zenodo, or OSF archive URL should be inserted before journal submission.
+
+\section{Results}
+The record-level extraction represented 33,589,282 natality records, 29,633,197 period linked denominator records, 163,804 period linked infant-death numerator records, 29,950,846 cohort denominator records, 143,079 cohort-filtered infant-death numerator records, and 498,185 fetal-death records. Table~\ref{tab:count_flow} shows how those source records move into singleton valid rows, cohort infant-death counts, harmonized model-ready cells, and model-comparison cells. Figure~\ref{fig:record_density} shows the singleton live-birth density extracted from record-level NCHS files. Sex-specific modeling is required because a pooled curve would systematically misclassify male and female births in opposite directions, especially at later gestational ages.
+
+\input{tables/table_growth_model_fit.tex}
+\input{tables/table_growth_zone_rate_ratios.tex}
+\input{tables/table_model_comparison.tex}
+\input{tables/table_temporal_validation.tex}
+
+\subsection{Primary Mortality Signals}
+Below-p10 cells showed the strongest direct mortality gradient: 3.445-fold higher birth-cohort linked infant mortality and 5.213-fold higher fetal mortality than the empirical p10--p90 reference band. This result is consistent with prior literature on SGA risk. Its role in this study is to validate that the raw-file parsing, denominator lineage, and aggregate-cell construction reproduce a known national mortality pattern before more specific endpoint comparisons are interpreted.
+
+Above-p90 cells showed a more distinctive endpoint pattern. Cohort infant mortality was only modestly elevated above p90 (RR 1.025), whereas fetal mortality was more clearly elevated (RR 1.315). This asymmetry is the clearest new descriptive signal from the benchmark: a high-weight-for-gestational-age cell does not carry the same observed risk profile in delivery-based fetal mortality that it carries in birth-cohort infant mortality. That finding illustrates why fetal and infant denominators should be analyzed separately rather than collapsed into a single growth-zone interpretation.
+
+\subsection{BCA Proxy Benchmarking And Validation}
+The close fit of the expected-size curves shows that low-parameter curves can represent the national mean birthweight trajectory. The validation question was whether deviations from those curves sort aggregate cells into materially different mortality risk.
+
+In the in-sample aggregate-cell model comparison, the BCA proxy residual model performed similarly to the log-cubic residual model and remained close to the flexible birthweight-surface model. Temporal validation preserved this pattern: BCA and log residuals had nearly identical weighted AUCs for cohort infant death (0.777 versus 0.777) and fetal death (0.879 versus 0.879). This equivalence is useful because it shows that a compact, biologically motivated proxy can be evaluated transparently against a purely empirical residual model using the same national public-data benchmark.
+
+\subsection{Calibration, Decision-Curve, And Descriptive Stratification Signals}
+In held-out temporal validation, the highest predicted-risk decile of the BCA residual model contained 52.6% of cohort infant deaths and 73.7% of fetal deaths. Decision-curve summaries in the supplement show positive net-benefit signals for BCA residual and birthweight-surface models at 5 and 10 deaths per 1,000 thresholds, with similar results across the compact and flexible model families.
+
+The covariate-stratified tables also show a descriptive social-stratification signal. Non-Hispanic Black cells had 9.489 cohort infant deaths per 1,000 denominator births versus 4.013 for non-Hispanic White cells (descriptive RR 2.365), and 10.215 fetal deaths per 1,000 fetal-denominator observations versus 4.525 for non-Hispanic White cells (descriptive RR 2.257). Race/ethnicity is treated as a social and clinical stratification variable, not as genetic explanation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig1_record_live_birth_density.png}
+\caption{Record-level singleton live-birth density by gestational age and birthweight band. The color scale is $\log_{10}(\mathrm{live\ births}+1)$, so higher-color cells represent more live births.}
+\label{fig:record_density}
+\end{figure}
+
+External-standard comparisons are provided in the supplement. They are included only to show that the framework can ingest and align WHO and INTERGROWTH standards with U.S. public vital-statistics outputs; they are not intended to rank fetal-growth standards clinically.
+
+\subsection{Outcome Surfaces}
+The birth-cohort linked infant-death and fetal-death surfaces show that risk is structured jointly by gestational age and weight. Because public aggregate data do not observe ongoing pregnancies at each gestational week, the fetal-death surface should be interpreted as a delivery-based, weight-band-specific mortality surface, not as a true prospective fetal survival hazard or fetuses-at-risk hazard. The fetal-death denominator is an approximate aggregate denominator based on fetal deaths plus matched live births in the same year, sex, gestational-age, and weight band.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig3_infant_mortality_surface_record_level.png}
+\caption{Record-level birth-cohort linked infant mortality surface, 2016--2023 cohorts. The color scale is $\log_{10}(\mathrm{infant\ deaths\ per\ 1,000}+0.01)$, so color differences represent log-transformed mortality rates.}
+\label{fig:infant_surface}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig4_fetal_mortality_surface_record_level.png}
+\caption{Fetal mortality surface using fetal deaths divided by fetal deaths plus matched live births, 2016--2024. The color scale is $\log_{10}(\mathrm{fetal\ deaths\ per\ 1,000}+0.01)$, so color differences represent log-transformed delivery-weight/gestational-age mortality rates.}
+\label{fig:fetal_surface}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig5_growth_zone_rate_ratios.png}
+\caption{Mortality rate ratios by empirical growth zone, with p10--p90 as the reference zone. Ninety-five percent confidence intervals are reported in Table~\ref{tab:zone_rate_ratios}.}
+\label{fig:zone_rr}
+\end{figure}
+
+\section{Discussion}
+This study shows that raw public NCHS vital-statistics files can be converted into a transparent national benchmark for fetal-growth deviation metrics. The known below-p10 mortality gradient functions as an internal validity check: the pipeline recovers a well-established perinatal risk pattern from fixed-width source files, cohort-linked infant-death records, and fetal-death records while keeping denominator definitions explicit.
+
+The more informative result is the above-p90 asymmetry. Large-for-gestational-age cells had only a small elevation in birth-cohort infant mortality but a clearer elevation in delivery-based fetal mortality. This finding changes how the public-data surface should be read: high birthweight-for-gestational-age is not a single endpoint-neutral category. Its meaning depends on whether the question concerns fetal death at delivery, infant death after live birth, or a weighted period-linked sensitivity endpoint.
+
+The BCA proxy comparison is a stress test of the benchmark rather than the central epidemiologic claim. The proxy residual matched the log-cubic residual closely in temporal validation and remained near the flexible birthweight-surface benchmark. The result is best interpreted as benchmark equivalence: a compact equation derived from a biological growth framework can be evaluated reproducibly against conventional empirical alternatives in national public data.
+
+The strongest use of this framework is methodological. It provides a traceable way to test growth metrics, denominator definitions, temporal validation designs, and calibration summaries before applying them to clinical prediction or mechanistic interpretation. The same framework can also support future adjusted models, longitudinal ultrasound validation, and subgroup analyses that are outside the present aggregate-cell design.
+
+\section{Limitations}
+The findings should be interpreted within the limits of public-use vital-statistics data. The BCA implementation is a public-data proxy equation using endpoint birthweight scaled to $N^*=W/3500\mathrm{g}$; it is not a literal cell-count measurement, mitotic-fraction measurement, or mechanistic validation of fetal growth biology, and it is not evidence of cellular mechanism. The BCA proxy is not shown to replace conventional standards clinically. Birthweight is endpoint size rather than longitudinal growth velocity. The fetal-death risk surface uses a delivery-based aggregate denominator, not a true prospective fetuses-at-risk denominator or fetal survival hazard; it is also restricted to cells with usable delivery weight and gestational age. Public-use data granularity and CDC WONDER suppression/privacy rules limit small-cell analyses; the pipeline therefore aggregates to stable cells and avoids treating suppressed or sparse cells as publishable individual-level evidence. Record-level covariate rates are descriptive and do not establish causality. The cohort linked infant-death analysis is aggregate-cell benchmarking rather than individual-level causal modeling; fuller individual covariate adjustment and longitudinal ultrasound validation remain next-stage analyses. Gestational age, birthweight, congenital anomalies, maternal disease, delivery timing, and medical intervention are interdependent.
+
+\section{Conclusion}
+Record-level-derived U.S. public vital-statistics aggregate cells can be assembled into auditable fetal and birth-cohort linked infant mortality surfaces. The framework reproduces the established below-p10 mortality gradient and identifies an endpoint-specific above-p90 asymmetry in which fetal mortality is more elevated than birth-cohort infant mortality. Compact deviations from expected birthweight-for-gestational-age, including a BCA proxy residual, are computable and outcome-associated within this benchmark. The next scientific step is to test these public-data signals with deeper covariate adjustment and longitudinal fetal biometry.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
