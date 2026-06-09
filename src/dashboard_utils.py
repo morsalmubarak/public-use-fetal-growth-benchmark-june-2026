@@ -23,6 +23,16 @@ def load_csv(name: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def parse_count(value: object) -> int:
+    """Parse integer counts that may include thousands separators."""
+    if value is None:
+        raise ValueError("missing count value")
+    text = str(value).strip().replace(",", "")
+    if not text:
+        raise ValueError("empty count value")
+    return int(float(text))
+
+
 def load_headline_metrics() -> dict[str, str]:
     summary_path = DATA / "analysis_summary.csv"
     if summary_path.exists():
@@ -31,10 +41,10 @@ def load_headline_metrics() -> dict[str, str]:
         if rows:
             row = rows[0]
             return {
-                "Raw natality records": f"{int(float(row['natality_records'])):,}",
-                "Cohort denominator records": f"{int(float(row['cohort_denominator_records'])):,}",
-                "Cohort infant-death records": f"{int(float(row['cohort_death_records'])):,}",
-                "Fetal-death source records": f"{int(float(row['fetal_death_records'])):,}",
+                "Raw natality records": f"{parse_count(row['natality_records']):,}",
+                "Cohort denominator records": f"{parse_count(row['cohort_denominator_records']):,}",
+                "Cohort infant-death records": f"{parse_count(row['cohort_death_records']):,}",
+                "Fetal-death source records": f"{parse_count(row['fetal_death_records']):,}",
             }
 
     return {
