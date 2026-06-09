@@ -1,0 +1,21 @@
+\begin{longtable}{lllllllllll}
+\caption{Cluster-bootstrap 95\% confidence intervals on temporal-validation weighted-AUC differences between growth-deviation models. Intervals crossing zero indicate no out-of-sample discrimination difference.}\label{tab:auc_difference_bootstrap}\\
+\toprule
+outcome & comparison & auc a & auc b & auc difference & boot ci lower & boot ci upper & boot p value & crosses zero & n validation cells & n bootstrap \\
+\midrule
+\endfirsthead
+\toprule
+outcome & comparison & auc a & auc b & auc difference & boot ci lower & boot ci upper & boot p value & crosses zero & n validation cells & n bootstrap \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Cohort infant death & GA + BCA residual vs GA + log residual & 0.77677 & 0.77687 & -0.00010 & -0.00018 & -0.00002 & 0.01800 & False & 2275 & 2000 \\
+Cohort infant death & GA + BW surface vs GA + log residual & 0.77853 & 0.77687 & 0.00166 & 0.00089 & 0.00249 & 0.00000 & False & 2275 & 2000 \\
+Cohort infant death & GA + BCA residual vs GA + p10/p90 & 0.77677 & 0.76928 & 0.00750 & 0.00596 & 0.00902 & 0.00000 & False & 2275 & 2000 \\
+Cohort infant death & GA + log residual vs GA + p10/p90 & 0.77687 & 0.76928 & 0.00759 & 0.00603 & 0.00913 & 0.00000 & False & 2275 & 2000 \\
+Fetal death & GA + BCA residual vs GA + log residual & 0.87898 & 0.87914 & -0.00016 & -0.00023 & -0.00009 & 0.00000 & False & 2315 & 2000 \\
+Fetal death & GA + BW surface vs GA + log residual & 0.88243 & 0.87914 & 0.00329 & 0.00265 & 0.00399 & 0.00000 & False & 2315 & 2000 \\
+Fetal death & GA + BCA residual vs GA + p10/p90 & 0.87898 & 0.87549 & 0.00350 & 0.00277 & 0.00425 & 0.00000 & False & 2315 & 2000 \\
+Fetal death & GA + log residual vs GA + p10/p90 & 0.87914 & 0.87549 & 0.00365 & 0.00291 & 0.00441 & 0.00000 & False & 2315 & 2000 \\
+\end{longtable}
